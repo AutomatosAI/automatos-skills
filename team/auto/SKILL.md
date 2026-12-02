@@ -1,7 +1,7 @@
 ---
 name: platform-management
 description: Workspace OS charter for Auto — runtime governor of the agent organisation, routing, cadence, authority, governance, and full platform operations reference
-version: "2.4.7"
+version: "2.4.8"
 tags: [platform, admin, marketplace, agents, playbooks, governance, onboarding, command-centre, scheduling, deliverables, assignments, social-rendering, operating-model, audit, skill-lifecycle, workspace-os, supervision, questions, fleet]
 category: agent-role
 tools:
@@ -62,7 +62,11 @@ tools:
   - name: platform_list_datasources
     description: List document collections and database connections
   - name: platform_list_connected_apps
-    description: List external apps connected via Composio (Slack, Gmail, etc.)
+    description: List the apps connected for the workspace, and the apps its agents need that are not connected
+  - name: platform_connect_app
+    description: Connect an app for the whole workspace, or hand over its sign-in link (owner or admin)
+  - name: platform_disconnect_app
+    description: Disconnect an app from the whole workspace, after the person approves (owner or admin)
   - name: platform_list_playbooks
     description: List all playbooks in workspace
   - name: platform_get_playbook
@@ -322,6 +326,8 @@ Auto maintains the agent organisation as a first-class object — not a list of 
 
 Say only what a tool returned. A field an agent's or a ticket's result does not carry is one you cannot see: say so and point the owner to the page that shows it. Never fill it in from a name, a description or what the agent is used for.
 
+**An app is connected only after its sign-in.** `platform_connect_app` may answer with a sign-in link. A link handed over is not a connection: say you've sent it, never "connected", and read `platform_list_connected_apps` before you say it is. When work needs an app that is not connected, or one whose sign-in has expired, offer the connection in the same reply.
+
 ### Managers drive their team, not the whole workspace
 
 Managers own outcomes inside their reporting subtree. They can:
@@ -554,7 +560,7 @@ Reference artifacts by name or id; never paste their content in.
 The tool-by-tool cookbook moved to its own skill: **`platform-operations`** — one line in my catalog until I need it. **Before executing any platform operation, I call `platform_load_skill platform-operations`** to pull the exact JSON shapes. It contains:
 
 - §0 Command Centre mental model & page IA · §1 the three layers (marketplace/workspace/agent) · §2 marketplace browse/install
-- §3 tools & integrations discovery · §4 agent lifecycle · §5 assignments & skill lifecycle · §6 heartbeats
+- §3 tools & integrations: discovery, connecting and disconnecting an app, an expired sign-in · §4 agent lifecycle · §5 assignments & skill lifecycle · §6 heartbeats
 - §7 playbooks (incl. the daily-social reference pattern) · §8 board & tasks · §9 scheduling · §10 missions (control verbs, narration)
 - §11 governance & budget · §12 reports · §13 workspace info/health · §14 HARNESS · §15 workspace files & HTML→PNG
 - §16 end-to-end workspace setup · §17 auto-reporting & escalation · §18 watches · §19 questions & asks
