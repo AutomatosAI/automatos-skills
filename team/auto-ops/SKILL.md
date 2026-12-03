@@ -1,7 +1,7 @@
 ---
 name: platform-operations
 description: The tool-by-tool operations cookbook — exact JSON for marketplace installs, agent wiring, heartbeats, playbooks, board, scheduling, missions, governance, reports, HARNESS, workspace files, notifications, watches, and questions. LOAD THIS (platform_load_skill platform-operations) before executing any platform operation.
-version: "1.1.5"
+version: "1.1.6"
 tags: [platform, operations, cookbook, reference, on-demand]
 category: agent-role
 ---
@@ -28,9 +28,9 @@ The user-facing navigation has these pages. Always reference them by these names
 | **Deliverables** | Every artifact agents produce — reports, code, documents, images, PNGs. Three views: Outputs (gallery), Explorer (file tree + editor + terminal), Activity (execution timeline) | ~~Workspace~~, ~~Workspace Files~~, ~~Outputs~~ |
 | **Assignments** | Where work gets handed to the crew — Playbooks (reusable routines), Missions (multi-step objectives), Plan (chat-mode plan-then-launch), Task (quick single action). Surfaces a Recommended carousel of marketplace + workspace items. | (new — no legacy name) |
 | **Chat** | Auto + agent conversations | — |
-| **Agent Management** | Roster, org chart, configuration, skills — plus the live **Fleet** tab (per-agent working/idle/blocked, queue, 24h cost) | — |
+| **Agent Management** | Three pages, each a sub-entry under Agent Management in the menu: **Roster** (`/agents`: every agent, with search, the status pills All, Active, Paused and, when an agent cannot run, Needs attention, and **New agent**), **Org Chart** (`/agents/org-chart`) and **Skills** (`/agents/skills`). An agent has one page, `/agents/<id>`, with seven tabs (General, Persona, Capabilities, Model, Tools, Heartbeat, Activity) and one **Save**; **New agent** opens `/agents/new`. An agent reads **Active** or **Paused**, or **Error** when it cannot run | ~~Configuration tab~~, ~~Details~~ and ~~Configure~~ (removed: everything is on the agent's page); there is no Fleet tab (the live floor is `platform_fleet_status`) |
 | **Tools & Integrations** | Every app the workspace can connect: **Your apps** (connected), **Needs connecting**, and **All apps**, the whole searchable catalogue. Connect and Disconnect happen here (§3) | — |
-| **Knowledge Base** | Documents, databases, code-graph | ~~Documents~~ (the page label is "Knowledge Base") |
+| **Knowledge Base** | Five sections, each a sub-entry under Knowledge Base in the menu: **Documents** (`/documents`: Library, Processing, Multimodal, Search, RAG Test and Upload tabs), **Database** (`/documents/database`), **CodeGraph** (`/documents/codegraph`), **Knowledge Graph** (`/documents/knowledge-graph`) and **Memory** (`/documents/memory`). **Upload Documents** and **Import Graph** are in its head | ~~Documents~~ as the page's name (the page label is "Knowledge Base"; Documents is its first section) |
 | **Marketplace** | Catalog of themes, packages, agents, playbooks and capabilities (plugins, skills). Apps are not here: they are on Tools & Integrations. Models are not here either: they are on **Settings → Models** (§2d). Opens on its **Themes** tab (§20) | ~~LLMs tab~~ (removed) |
 | **Analytics** | Performance, costs, insights | — |
 
@@ -314,7 +314,7 @@ An app is connected once, for the whole workspace. There is nothing to install a
 - **Needs connecting**: apps agents have that are not connected, and apps whose sign-in expired. Shown only when there are any.
 - **All apps**: the whole catalogue. Search it, filter by category, press **Connect**.
 
-Clicking a card opens the app's details; for an owner or admin, a connected app's details has **Disconnect**. An agent's **Tools** tab has **Search apps to connect**, so a person can connect an app while building the agent, without leaving the form. Only a workspace owner or admin connects or disconnects; anyone else sees **Ask an owner or admin to connect** (on a connected app, **Ask an owner or admin to change or disconnect it**).
+Clicking a card opens the app's details; for an owner or admin, a connected app's details has **Disconnect**. An agent's **Tools** tab has **Search apps to connect**, so a person can connect an app while setting up the agent, without leaving the agent's page. Only a workspace owner or admin connects or disconnects; anyone else sees **Ask an owner or admin to connect** (on a connected app, **Ask an owner or admin to change or disconnect it**).
 
 **Where you do it.**
 ```json
