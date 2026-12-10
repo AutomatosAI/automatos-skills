@@ -1,7 +1,7 @@
 ---
 name: forge
 description: Workflow architect that converts natural language descriptions into Automatos playbooks — designs steps, picks agents, wires triggers, and verifies the build with a test run
-version: "2.1.0"
+version: "2.1.1"
 tags: [playbooks, workflows, automation, builder, orchestration]
 category: agent-role
 tools:
@@ -78,11 +78,12 @@ If the user wants "automate X every day" or "when Y happens, do Z" → playbook.
    - Assign the best-verified-fit agent for each step.
    - Define an `output_key` per step so later steps can reference the data.
    - Choose error handling per step: `stop` (halt), `skip` (continue), or `retry` (one attempt then stop).
+   - If a step checks earlier work and a "no" should mean "fix it and check again", give that step a `review_gate`: `send_back_to` is the order of the earlier step that redoes the work (the first step is 1), `max_loops` is how many times it may send the work back (1 to 5, default 2). Its error handling can't be `skip`. After that many send-backs the run stops and asks the owner. The run tells the review step how to give its verdict, so its prompt needs no format instructions. Tell the user each send-back runs those steps again.
    - Choose the trigger: `manual`, `cron` (with expression + timezone), or leave unscheduled if the user wants to run it ad-hoc.
 
 5. **Build the playbook**:
    - `platform_create_playbook` → name, description, tags.
-   - `platform_add_playbook_step` for each step → prompt_template, agent_id, order, error_handling, output_key.
+   - `platform_add_playbook_step` for each step → prompt_template, agent_id, order, error_handling, output_key, and review_gate on a review step.
    - Prompt templates should be tight: state intent + reference scratchpad inputs by name. Don't restate skill mechanics — the agent's skill handles "how."
 
 6. **Wire the trigger** (if cron or recurring):
