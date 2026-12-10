@@ -767,9 +767,13 @@ A step that checks another step's work can send it back to be redone. Put a `rev
 - the review step's `error_handling` is `skip` (a review can't be skipped)
 - `review_gate` carries anything but `send_back_to` and `max_loops`
 
-**Change or remove a gate** (`null` removes it):
+**Change a gate:**
 ```json
 { "tool": "platform_update_playbook_step", "params": { "playbook_id": 1, "step_index": 2, "review_gate": { "send_back_to": 1, "max_loops": 3 } } }
+```
+
+**Remove a gate** (`null` removes it):
+```json
 { "tool": "platform_update_playbook_step", "params": { "playbook_id": 1, "step_index": 2, "review_gate": null } }
 ```
 
